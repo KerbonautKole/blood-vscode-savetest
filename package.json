@@ -1,0 +1,277 @@
+{
+  "name": "blood-lang-vscode",
+  "displayName": "Blood Language Support",
+  "description": "Community VS Code support for Blood: syntax highlighting, blood lsp client, CodeLens test runner, tasks, snippets, and official drop icons.",
+  "version": "0.3.0",
+  "publisher": "dudumiranda",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/dudumiranda3105/blood-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/dudumiranda3105/blood-vscode/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dudumiranda3105/blood-vscode.git"
+  },
+  "qna": "marketplace",
+  "galleryBanner": {
+    "color": "#0e0e0e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Testing"
+  ],
+  "keywords": [
+    "blood",
+    "blood-lang",
+    "lsp",
+    "systems",
+    "syntax-highlighting",
+    "snippets",
+    "codelens",
+    "icons"
+  ],
+  "activationEvents": [
+    "onLanguage:blood",
+    "workspaceContains:package.blood",
+    "workspaceContains:workspace.blood"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "blood",
+        "aliases": [
+          "Blood",
+          "blood"
+        ],
+        "extensions": [
+          ".blood"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/blood-file.svg",
+          "dark": "./images/blood-file.svg"
+        }
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "blood-icons",
+        "label": "Blood File Icons",
+        "path": "./icons/blood-icon-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "blood",
+        "scopeName": "source.blood",
+        "path": "./blood.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "blood",
+        "path": "./snippets/blood.json"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "blood"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "blood",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "check",
+              "test",
+              "run",
+              "build",
+              "lint"
+            ],
+            "description": "Blood CLI subcommand to execute."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional arguments passed to the Blood CLI subcommand."
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "blood",
+        "owner": "blood",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^\\[check\\] rejected\\s+(\\S+?):\\s+(.+?)\\s+at\\s+([^:\\s]+):(\\d+):(\\d+)",
+          "code": 1,
+          "message": 2,
+          "file": 3,
+          "line": 4,
+          "column": 5
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "blood.check",
+        "title": "Blood: Check"
+      },
+      {
+        "command": "blood.test",
+        "title": "Blood: Test"
+      },
+      {
+        "command": "blood.testCurrentFile",
+        "title": "Blood: Test Current File"
+      },
+      {
+        "command": "blood.run",
+        "title": "Blood: Run"
+      },
+      {
+        "command": "blood.build",
+        "title": "Blood: Build"
+      },
+      {
+        "command": "blood.lint",
+        "title": "Blood: Lint"
+      },
+      {
+        "command": "blood.lintFix",
+        "title": "Blood: Lint (Fix)"
+      },
+      {
+        "command": "blood.cachePrune",
+        "title": "Blood: Cache Prune"
+      },
+      {
+        "command": "blood.showVersion",
+        "title": "Blood: Show Version"
+      },
+      {
+        "command": "blood.guide",
+        "title": "Blood: Open Guide Topic"
+      },
+      {
+        "command": "blood.openInstallDocs",
+        "title": "Blood: Open Install Guide"
+      },
+      {
+        "command": "blood.restartLsp",
+        "title": "Blood: Restart Language Server"
+      },
+      {
+        "command": "blood.showOutput",
+        "title": "Blood: Show Language Server Output"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == blood",
+          "command": "blood.testCurrentFile",
+          "group": "blood@1"
+        },
+        {
+          "when": "editorLangId == blood",
+          "command": "blood.check",
+          "group": "blood@2"
+        },
+        {
+          "when": "editorLangId == blood",
+          "command": "blood.run",
+          "group": "blood@3"
+        },
+        {
+          "when": "editorLangId == blood",
+          "command": "blood.lintFix",
+          "group": "blood@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "editorLangId == blood",
+          "command": "blood.testCurrentFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Blood",
+      "properties": {
+        "blood.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the `blood` executable (leave empty to auto-detect on PATH or in %LOCALAPPDATA%\\Programs\\Blood\\bin\\blood.exe / ~/.blood/bin/blood)."
+        },
+        "blood.lsp.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the `blood lsp` language server (diagnostics, hover, go-to-definition, symbols, and folding)."
+        },
+        "blood.lsp.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "lsp"
+          ],
+          "description": "Arguments passed to the `blood` executable to start the LSP server."
+        },
+        "blood.lsp.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace level for communication between VS Code and `blood lsp`."
+        },
+        "blood.codeLens.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show `Run test` and `Run main` CodeLens actions in `.blood` files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --minify --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap --watch",
+    "package": "npm run typecheck && npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

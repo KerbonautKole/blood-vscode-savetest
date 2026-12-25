@@ -1,0 +1,213 @@
+{
+  "Blood main": {
+    "prefix": "main",
+    "body": [
+      "namespace ${1:app}",
+      "",
+      "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+      "    std.sys.Stdio.write_out(\"${2:hello}\\n\")?",
+      "}"
+    ],
+    "description": "Main entry point with Stdio and IoError"
+  },
+  "Blood pub fn": {
+    "prefix": "pubfn",
+    "body": [
+      "pub fn ${1:name}(${2:x: u64}) -> ${3:u64} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Public function"
+  },
+  "Blood fn with needs/fails": {
+    "prefix": "fne",
+    "body": [
+      "pub fn ${1:name}(${2:}) -> ${3:str} needs { ${4:std.sys.Fs} } fails { ${5:std.sys.IoError} } {",
+      "    $0",
+      "}"
+    ],
+    "description": "Function with typed effects (needs) and errors (fails)"
+  },
+  "Blood test": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:description}\" {",
+      "    $0",
+      "}"
+    ],
+    "description": "Unit test block"
+  },
+  "Blood property test": {
+    "prefix": "testprop",
+    "body": [
+      "test \"${1:property}\" (seed: u64, mut random: std.Tape) {",
+      "    let ${2:x} = random.pick(${3:1000})",
+      "    assert $0",
+      "}"
+    ],
+    "description": "Property-based test with shrinking"
+  },
+  "Blood test with MemFs": {
+    "prefix": "testmemfs",
+    "body": [
+      "test \"${1:uses memfs}\" {",
+      "    provide { std.sys.MemFs } {",
+      "        std.sys.write_text(\"${2:file.txt}\", \"${3:data}\")?",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Test using the in-memory filesystem (MemFs)"
+  },
+  "Blood provide block": {
+    "prefix": "provide",
+    "body": [
+      "provide { ${1:std.mem.Arena} } {",
+      "    $0",
+      "}"
+    ],
+    "description": "Provide a service or capability in scope"
+  },
+  "Blood service": {
+    "prefix": "service",
+    "body": [
+      "service ${1:MyService} {",
+      "    fn ${2:call}(${3:id: i64}) -> ${4:str}",
+      "}"
+    ],
+    "description": "Effect service declaration"
+  },
+  "Blood layer": {
+    "prefix": "layer",
+    "body": [
+      "layer ${1:MyService}.Live: ${1:MyService} {",
+      "    fn ${2:call}(${3:id: i64}) -> ${4:str} {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Service implementation (layer)"
+  },
+  "Blood struct": {
+    "prefix": "struct",
+    "body": [
+      "pub struct ${1:Name} {",
+      "    pub ${2:field}: ${3:u64}",
+      "}"
+    ],
+    "description": "Struct with public fields"
+  },
+  "Blood struct with derive": {
+    "prefix": "structd",
+    "body": [
+      "@derive(${1:Copy, Eq, Show})",
+      "pub struct ${2:Name} {",
+      "    pub ${3:field}: ${4:u64}",
+      "}"
+    ],
+    "description": "Struct with @derive attribute"
+  },
+  "Blood linear struct": {
+    "prefix": "linear",
+    "body": [
+      "pub linear struct ${1:Handle} {",
+      "    ${2:raw}: ${3:u64}",
+      "}"
+    ],
+    "description": "Linear struct (must be consumed exactly once)"
+  },
+  "Blood enum": {
+    "prefix": "enum",
+    "body": [
+      "pub enum ${1:Msg} {",
+      "    ${2:Ready},",
+      "    ${3:Data}(${4:u64}),",
+      "}"
+    ],
+    "description": "Enum with unit and positional variants"
+  },
+  "Blood stateful loop": {
+    "prefix": "loop",
+    "body": [
+      "loop (${1:i}: u64 = 0) {",
+      "    if ${1:i} >= ${2:n} { break ${1:i} }",
+      "    $0",
+      "    continue(${1:i} + 1)",
+      "}"
+    ],
+    "description": "Stateful loop with explicit continue/break"
+  },
+  "Blood if is": {
+    "prefix": "ifis",
+    "body": [
+      "if ${1:x} is .Some(${2:v}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Inline pattern match with if ... is"
+  },
+  "Blood let else": {
+    "prefix": "letelse",
+    "body": [
+      "let .Some(${1:v}) = ${2:opt} else { return $0 }"
+    ],
+    "description": "Destructure with let ... else"
+  },
+  "Blood race": {
+    "prefix": "race",
+    "body": [
+      "let ${1:winner} = race {",
+      "    { ${2:first} },",
+      "    { ${3:second} },",
+      "}"
+    ],
+    "description": "Structured concurrency race block"
+  },
+  "Blood fork": {
+    "prefix": "fork",
+    "body": [
+      "let ${1:task} = fork {",
+      "    $0",
+      "}"
+    ],
+    "description": "Spawn a concurrent task with fork"
+  },
+  "Blood catch": {
+    "prefix": "catch",
+    "body": [
+      "${1:expr} catch {",
+      "    ${2:Err} { .. } => ${3:fallback}",
+      "}"
+    ],
+    "description": "Handle a typed failure with catch"
+  },
+  "Blood package.blood manifest": {
+    "prefix": "pkg",
+    "body": [
+      "Package {",
+      "    name: \"${1:app}\"",
+      "    version: \"0.1.0\"",
+      "    entry: \"${1:app}.main\"",
+      "}"
+    ],
+    "description": "Minimal package.blood manifest"
+  },
+  "Blood workspace.blood manifest": {
+    "prefix": "ws",
+    "body": [
+      "Workspace {",
+      "    members: [\"${1:app}\"]",
+      "}"
+    ],
+    "description": "Workspace manifest (workspace.blood)"
+  },
+  "Blood pass-through linear generic": {
+    "prefix": "passlin",
+    "body": [
+      "pub fn ${1:pass}<T: ?Discard>(move x: T) -> T {",
+      "    move x",
+      "}"
+    ],
+    "description": "Generic function accepting linear types (?Discard)"
+  }
+}

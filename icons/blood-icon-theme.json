@@ -1,0 +1,32 @@
+{
+  "iconDefinitions": {
+    "file": {
+      "iconPath": "../images/file-default.svg"
+    },
+    "folder": {
+      "iconPath": "../images/folder.svg"
+    },
+    "folder-open": {
+      "iconPath": "../images/folder-open.svg"
+    },
+    "blood": {
+      "iconPath": "../images/blood-file.svg"
+    },
+    "blood-manifest": {
+      "iconPath": "../images/blood-manifest.svg"
+    }
+  },
+  "file": "file",
+  "folder": "folder",
+  "folderExpanded": "folder-open",
+  "fileExtensions": {
+    "blood": "blood"
+  },
+  "fileNames": {
+    "package.blood": "blood-manifest",
+    "workspace.blood": "blood-manifest"
+  },
+  "languageIds": {
+    "blood": "blood"
+  }
+}
