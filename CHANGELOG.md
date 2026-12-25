@@ -2,6 +2,11 @@
 
 All notable changes to this extension are documented here.
 
+## [0.3.1] - 2026-12-25
+
+### Changed
+- Renamed display name to **`Blood Lang (LSP & Tools)`** to avoid VS Code Marketplace similarity collision with `Flow Language Support`.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
