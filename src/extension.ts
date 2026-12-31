@@ -428,14 +428,14 @@ class BloodTaskProvider implements vscode.TaskProvider {
   }
 }
 
-async function saveBeforeRun(): Promise<boolean> {
+async function saveBeforeRun(file?: string): Promise<boolean> {
   const root = file ? resolveProjectRoot(file) : undefined;
   const dirty = vscode.workspace.textDocuments.filter(
     (d) => 
       d.isDirty &&
       d.uri.scheme === "file" &&
-      d.languageID === "blood" &&
-      (root ? resolveProjectRoot(d.uri.fsPath) === root : d.uri.fsPath == file)
+      d.languageId === "blood" &&
+      (root ? resolveProjectRoot(d.uri.fsPath) === root : d.uri.fsPath === file)
   );
   if (dirty.length === 0) {
     return true;
@@ -448,13 +448,9 @@ async function saveBeforeRun(): Promise<boolean> {
     const save = "Save and run";
     const skipAlways = "Don't save, run, and don't ask again";
     const saveAlways = "Save, run, and don't ask again";
-    const choice = await vscode.window.showWarningMessage(
-      "You have unsaved Blood files.",
-      { modal: true },
-      skip,
-      save,
-      skipAlways,
-      saveAlways
+    const choice = await vscode.window.showQuickPick(
+      [skip, save, skipAlways, saveAlways],
+      { placeHolder: "You have unsaved Blood files.", ignoreFocusOut: true }
     );
     if (!choice) {
       return false; // Cancel or Esc: don't run
@@ -531,7 +527,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         runBloodInTerminal(["test", rel, "-k", testName, "--exact"], filePath);
       }
     ),
-    vscode.commands.registerCommand("blood.run", (fileArg?: string) => {
+    vscode.commands.registerCommand("blood.run", async (fileArg?: string) => {
       const file = fileArg ?? vscode.window.activeTextEditor?.document.uri.fsPath;
       if (!(await saveBeforeRun(file))) {
         return;

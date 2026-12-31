@@ -260,7 +260,7 @@
           "enum": ["ask", "always", "never"],
           "default": "ask",
           "description": "Save dirty (unsaved) Blood files before running."
-        },
+        }
       }
     }
   },
